@@ -27,6 +27,7 @@
             "36.0.0"
           ];
           platformVersions = [
+            "34"
             "35"
             "36"
           ];
@@ -38,7 +39,10 @@
           includeSystemImages = true;
           systemImageTypes = [ "google_apis_playstore" ];
           includeNDK = true;
-          ndkVersions = [ "27.1.12297006" ];
+          ndkVersions = [
+            "27.1.12297006"
+            "27.0.12077973"
+          ];
           cmakeVersions = [ "3.22.1" ];
         };
 
