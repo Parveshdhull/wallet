@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# Tmux layout
+
+PROJ_DIR="$HOME/tether/wallet"
+
+i3-msg 'move container to workspace number 10 ' && i3-msg 'workspace number 10 '
+
+tmux attach -t work || tmux new-session -A -s work \; \
+  send-keys "cd $PROJ_DIR" C-m \; \
+  send-keys "nix develop && sleep 5 && npx expo start" C-m \; \
+  split-window -v \; \
+  send-keys "cd $PROJ_DIR" C-m \; \
+  send-keys "nix develop" C-m \; \
+  send-keys "emulator -avd phone" C-m \; \
+  split-window -v \; \
+  send-keys "cd $PROJ_DIR && nix develop" C-m \; \
+  select-layout tiled \;
