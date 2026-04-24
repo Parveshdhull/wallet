@@ -12,6 +12,7 @@ alwaysApply: true
 - Keep naming explicit and intent-driven.
 - Keep user-facing interfaces polished, uncluttered, and visually consistent.
 - Prefer predictable interactions and clear feedback states over dense or ambiguous layouts.
+- Follow conventions defined in `project.md` for strings, colors, styles, and project structure.
 
 ## Workflow Requirements
 - Focus on the active task only (iterative delivery).
