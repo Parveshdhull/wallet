@@ -9,7 +9,6 @@ i3-msg 'move container to workspace number 10 ' && i3-msg 'workspace number 1
 tmux attach -t work || tmux new-session -A -s work \; \
   send-keys "cd $PROJ_DIR" C-m \; \
   send-keys "nix develop" C-m \; \
-  send-keys "npx expo start" C-m \; \
   split-window -v \; \
   send-keys "cd $PROJ_DIR" C-m \; \
   send-keys "nix develop" C-m \; \
