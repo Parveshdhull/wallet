@@ -1,0 +1,17 @@
+---
+description: Core project-wide standards for secure wallet development
+alwaysApply: true
+---
+
+# Project Core Rule
+
+## Implementation Defaults
+- Follow best practices for React Native and TypeScript.
+- Implement the smallest correct solution.
+- Avoid unnecessary functions, files, comments, and abstractions.
+- Keep naming explicit and intent-driven.
+
+## Workflow Requirements
+- Focus on the active task only (iterative delivery).
+- Ask clarifying questions before coding when requirements are unclear.
+- Treat `project.md` as the single source of project policy (security, scope, structure, priorities).
