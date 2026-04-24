@@ -10,6 +10,8 @@ alwaysApply: true
 - Implement the smallest correct solution.
 - Avoid unnecessary functions, files, comments, and abstractions.
 - Keep naming explicit and intent-driven.
+- Keep user-facing interfaces polished, uncluttered, and visually consistent.
+- Prefer predictable interactions and clear feedback states over dense or ambiguous layouts.
 
 ## Workflow Requirements
 - Focus on the active task only (iterative delivery).

@@ -27,7 +27,15 @@ Build a secure, production-grade React Native wallet with TypeScript using Tethe
 - Keep folder structure clear under `src` (for example: `components`, `screens`, `constants`, `services`).
 - Keep comments rare and only for non-obvious reasoning.
 
+## UI/UX Baseline
+- Keep screens polished, uncluttered, and focused on primary user actions.
+- Maintain consistent spacing, typography, and component behavior across flows.
+- Keep critical paths low-friction (unlock, send, receive, switch wallet).
+- Provide clear loading, empty, success, and error states with actionable messaging.
+- Enforce accessibility basics: readable text sizes, sufficient contrast, and comfortable touch targets.
+
 ## Working Method
 - Use iterative development and focus on one task at a time.
 - Keep iteration documents concise and action-oriented.
 - Ask clarifying questions before implementation when requirements are ambiguous.
+- Include a UI polish pass before marking any user-facing feature as complete.
