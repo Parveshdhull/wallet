@@ -27,6 +27,58 @@ export function isSeedPhraseValid(seedPhrase: string): boolean {
   }
 }
 
+type WalletManagerStatus = 'LOCKED' | 'UNLOCKED' | 'NO_WALLET' | 'LOADING' | 'ERROR'
+
+type SwitchWalletSessionParams = {
+  isActive: boolean
+  nextWalletId: string
+  status: WalletManagerStatus
+  setActiveWalletId: (walletId: string) => void
+  lock: () => void
+  unlock: (walletId?: string) => Promise<void>
+}
+
+export async function switchWalletSession({
+  isActive,
+  nextWalletId,
+  status,
+  setActiveWalletId,
+  lock,
+  unlock,
+}: SwitchWalletSessionParams): Promise<boolean> {
+  if (isActive) {
+    if (status === 'LOCKED') {
+      try {
+        await unlock(nextWalletId)
+      } catch {
+        return false
+      }
+    }
+
+    return true
+  }
+
+  const shouldReinitialize = status === 'UNLOCKED'
+  const shouldUnlockAfterSelection = status === 'UNLOCKED' || status === 'LOCKED'
+
+  if (shouldReinitialize) {
+    lock()
+  }
+
+  setActiveWalletId(nextWalletId)
+
+  if (!shouldUnlockAfterSelection) {
+    return true
+  }
+
+  try {
+    await unlock(nextWalletId)
+    return true
+  } catch {
+    return false
+  }
+}
+
 const WEI_DECIMALS = 18n
 const WEI_BASE = 10n ** WEI_DECIMALS
 const MAX_ETH_FRACTION_DIGITS = 18

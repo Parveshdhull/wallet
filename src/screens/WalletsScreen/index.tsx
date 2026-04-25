@@ -1,16 +1,18 @@
+import { useWalletManager } from '@tetherto/wdk-react-native-core'
 import { useRouter } from 'expo-router'
 import { useMemo } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useWalletManager } from '@tetherto/wdk-react-native-core'
 import { getString } from '../../constants/strings'
 import { useAppColors } from '../../hooks/useAppColors'
+import { switchWalletSession } from '../../services/wallet'
 import { walletsStyles as styles } from './styles'
 
 export function WalletsScreen() {
   const router = useRouter()
   const { colors } = useAppColors()
-  const { wallets, activeWalletId, setActiveWalletId, status } = useWalletManager()
+  const { wallets, activeWalletId, setActiveWalletId, status, lock, unlock } =
+    useWalletManager()
   const availableWallets = useMemo(
     () => wallets.filter((wallet) => wallet.exists),
     [wallets],
@@ -40,10 +42,24 @@ export function WalletsScreen() {
                   key={wallet.identifier}
                   style={[styles.walletRow, { backgroundColor: colors.surfaceBackground, borderColor: colors.borderSubtle }]}
                   onPress={() => {
-                    if (!isActive) {
-                      setActiveWalletId(wallet.identifier)
+                    const handleWalletSelect = async () => {
+                      const switched = await switchWalletSession({
+                        isActive,
+                        nextWalletId: wallet.identifier,
+                        status,
+                        setActiveWalletId,
+                        lock,
+                        unlock,
+                      })
+
+                      if (!switched) {
+                        return
+                      }
+
+                      router.push('/wallet-home')
                     }
-                    router.push('/wallet-home')
+
+                    void handleWalletSelect()
                   }}
                 >
                   <Text style={[styles.walletRowText, { color: colors.primaryText }]}>{wallet.identifier}</Text>

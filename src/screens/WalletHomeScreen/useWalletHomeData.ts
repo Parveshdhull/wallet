@@ -96,10 +96,8 @@ export function useWalletHomeData() {
     }
   }, [account.address, status])
 
-  const addressLabel = account.address
-    ? truncateAddress(account.address)
-    : getString('loadingAddress')
-  const fullAddress = account.address ?? null
+  const fullAddress = status === 'UNLOCKED' ? account.address ?? null : null
+  const addressLabel = fullAddress ? truncateAddress(fullAddress) : getString('loadingAddress')
 
   const hasBalance = Boolean(balanceResult?.success && balanceResult.balance)
   const formattedEthBalance = hasBalance ? formatWeiToEth(balanceResult?.balance ?? '0') : '0'
