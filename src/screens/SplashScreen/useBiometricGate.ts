@@ -49,8 +49,8 @@ export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
         }
         setMode('unlock')
         Alert.alert(
-          getString('biometricUnexpectedErrorTitle'),
-          getString('biometricUnexpectedErrorMessage'),
+          getString('securityCheckFailedTitle'),
+          getString('securityCheckFailedMessage'),
         )
       } finally {
         if (isMounted) {
@@ -78,8 +78,8 @@ export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
         const supported = await isBiometricSupported()
         if (!supported) {
           Alert.alert(
-            getString('biometricNotSupportedTitle'),
-            getString('biometricNotSupportedMessage'),
+            getString('biometricUnavailableTitle'),
+            getString('biometricUnavailableMessage'),
           )
           return
         }
@@ -88,8 +88,8 @@ export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
       const isAuthenticated = await tryBiometricAuthentication()
       if (!isAuthenticated) {
         Alert.alert(
-          getString('biometricAuthenticationFailedTitle'),
-          getString('biometricAuthenticationFailedMessage'),
+          getString('authenticationFailedTitle'),
+          getString('authenticationFailedMessage'),
         )
         return
       }
@@ -100,8 +100,8 @@ export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
       onAuthenticated()
     } catch {
       Alert.alert(
-        getString('biometricUnexpectedErrorTitle'),
-        getString('biometricUnexpectedErrorMessage'),
+        getString('securityCheckFailedTitle'),
+        getString('securityCheckFailedMessage'),
       )
     } finally {
       setIsProcessing(false)
@@ -111,10 +111,10 @@ export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
   const showContinueButton = mode !== 'checking'
   const instructionText =
     mode === 'setup'
-      ? getString('enableBiometricDescription')
+      ? getString('biometricSetupRequiredDescription')
       : mode === 'unlock'
         ? getString('biometricUnlockRequiredDescription')
-        : getString('biometricCheckingStatus')
+        : getString('checkingBiometricSecurity')
   const buttonLabel =
     mode === 'setup'
       ? getString('enableBiometricToContinue')

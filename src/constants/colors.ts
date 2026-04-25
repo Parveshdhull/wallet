@@ -10,6 +10,7 @@ export const COLORS = {
     borderSubtle: '#E2E8F0',
     inputBackground: '#FFFFFF',
     inputBorder: '#CBD5E1',
+    infoBackground: '#EEF2FF',
   },
   dark: {
     screenBackground: '#020617',
@@ -22,7 +23,9 @@ export const COLORS = {
     borderSubtle: '#334155',
     inputBackground: '#0F172A',
     inputBorder: '#334155',
+    infoBackground: '#1E293B',
   },
 } as const
 
 export type ColorScheme = keyof typeof COLORS
+export type AppColors = (typeof COLORS)[ColorScheme]

@@ -22,15 +22,15 @@ export function WalletsScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.screenBackground }]}>
       <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('walletsTitle')}</Text>
+        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('wallets')}</Text>
 
         <View style={styles.listSection}>
           {isLoading ? (
-            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('walletsLoadingMessage')}</Text>
+            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('loadingWallets')}</Text>
           ) : hasWalletError ? (
-            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('walletsLoadFailedMessage')}</Text>
+            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('walletsUnavailableMessage')}</Text>
           ) : availableWallets.length === 0 ? (
-            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('noWalletsAvailable')}</Text>
+            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('noWalletsAvailableYet')}</Text>
           ) : (
             availableWallets.map((wallet) => {
               const isActive = wallet.identifier === activeWalletId
@@ -43,12 +43,13 @@ export function WalletsScreen() {
                     if (!isActive) {
                       setActiveWalletId(wallet.identifier)
                     }
+                    router.push('/wallet-home')
                   }}
                 >
                   <Text style={[styles.walletRowText, { color: colors.primaryText }]}>{wallet.identifier}</Text>
                   {isActive ? (
                     <Text style={[styles.activeBadge, { color: colors.secondaryText }]}>
-                      {getString('activeWalletBadge')}
+                      {getString('activeBadge')}
                     </Text>
                   ) : null}
                 </Pressable>

@@ -32,7 +32,7 @@ export function CreateWalletModalScreen() {
       setWalletName('')
       router.back()
     } catch {
-      Alert.alert(getString('createWalletFailedTitle'), getString('createWalletFailedMessage'))
+      Alert.alert(getString('walletCreationFailedTitle'), getString('walletCreationFailedMessage'))
     } finally {
       setIsSubmitting(false)
     }
@@ -41,14 +41,14 @@ export function CreateWalletModalScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.screenBackground }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('createWalletTitle')}</Text>
+        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('createNewWallet')}</Text>
         <Pressable onPress={() => router.back()}>
-          <Text style={[styles.closeText, { color: colors.secondaryText }]}>{getString('closeModal')}</Text>
+          <Text style={[styles.closeText, { color: colors.secondaryText }]}>{getString('closeAction')}</Text>
         </Pressable>
       </View>
 
       <View style={styles.fieldContainer}>
-        <Text style={[styles.label, { color: colors.primaryText }]}>{getString('walletNameLabel')}</Text>
+        <Text style={[styles.label, { color: colors.primaryText }]}>{getString('walletName')}</Text>
         <TextInput
           value={walletName}
           onChangeText={(text) => {
@@ -58,7 +58,7 @@ export function CreateWalletModalScreen() {
             }
           }}
           style={[styles.input, { color: colors.primaryText, borderColor: colors.inputBorder, backgroundColor: colors.inputBackground }]}
-          placeholder={getString('walletNamePlaceholder')}
+          placeholder={getString('enterWalletName')}
           placeholderTextColor={colors.secondaryText}
           autoCapitalize="words"
           autoCorrect={false}
@@ -81,7 +81,7 @@ export function CreateWalletModalScreen() {
         disabled={isSubmitting}
       >
         <Text style={[styles.submitButtonText, { color: colors.primaryButtonText }]}>
-          {isSubmitting ? getString('creatingWalletInProgress') : getString('submitCreateWallet')}
+          {isSubmitting ? getString('creatingWallet') : getString('continueAction')}
         </Text>
       </Pressable>
     </SafeAreaView>

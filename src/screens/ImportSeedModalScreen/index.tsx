@@ -35,7 +35,7 @@ export function ImportSeedModalScreen() {
     }
 
     if (!isSeedPhraseValid(seedPhrase)) {
-      setValidationError(getString('seedPhraseInvalidMessage'))
+      setValidationError(getString('invalidSeedPhraseMessage'))
       return
     }
 
@@ -48,7 +48,7 @@ export function ImportSeedModalScreen() {
       setWalletName('')
       router.back()
     } catch {
-      Alert.alert(getString('importSeedFailedTitle'), getString('importSeedFailedMessage'))
+      Alert.alert(getString('importFailedTitle'), getString('importFailedMessage'))
     } finally {
       setIsSubmitting(false)
     }
@@ -57,9 +57,9 @@ export function ImportSeedModalScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.screenBackground }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('importSeedTitle')}</Text>
+        <Text style={[styles.title, { color: colors.primaryText }]}>{getString('importSeedPhrase')}</Text>
         <Pressable onPress={() => router.back()}>
-          <Text style={[styles.closeText, { color: colors.secondaryText }]}>{getString('closeModal')}</Text>
+          <Text style={[styles.closeText, { color: colors.secondaryText }]}>{getString('closeAction')}</Text>
         </Pressable>
       </View>
 
@@ -69,12 +69,12 @@ export function ImportSeedModalScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.fieldContainer}>
-          <Text style={[styles.label, { color: colors.primaryText }]}>{getString('walletNameLabel')}</Text>
+          <Text style={[styles.label, { color: colors.primaryText }]}>{getString('walletName')}</Text>
           <TextInput
             value={walletName}
             onChangeText={setWalletName}
             style={[styles.input, { color: colors.primaryText, borderColor: colors.inputBorder, backgroundColor: colors.inputBackground }]}
-            placeholder={getString('walletNamePlaceholder')}
+            placeholder={getString('enterWalletName')}
             placeholderTextColor={colors.secondaryText}
             autoCapitalize="words"
             autoCorrect={false}
@@ -83,7 +83,7 @@ export function ImportSeedModalScreen() {
         </View>
 
         <View style={styles.fieldContainer}>
-          <Text style={[styles.label, { color: colors.primaryText }]}>{getString('seedPhraseLabel')}</Text>
+          <Text style={[styles.label, { color: colors.primaryText }]}>{getString('seedPhrase')}</Text>
           <TextInput
             value={seedPhrase}
             onChangeText={setSeedPhrase}
@@ -91,7 +91,7 @@ export function ImportSeedModalScreen() {
               styles.multilineInput,
               { color: colors.primaryText, borderColor: colors.inputBorder, backgroundColor: colors.inputBackground },
             ]}
-            placeholder={getString('seedPhrasePlaceholder')}
+            placeholder={getString('enterSeedPhrase')}
             placeholderTextColor={colors.secondaryText}
             autoCapitalize="none"
             autoCorrect={false}
@@ -102,7 +102,7 @@ export function ImportSeedModalScreen() {
 
         {seedWords.length > 0 ? (
           <View style={styles.seedPhrasePreview}>
-            <Text style={[styles.label, { color: colors.primaryText }]}>{getString('seedPhrasePreviewLabel')}</Text>
+            <Text style={[styles.label, { color: colors.primaryText }]}>{getString('seedPhrasePreview')}</Text>
             <SeedPhrase words={seedWords} />
           </View>
         ) : null}
@@ -126,7 +126,7 @@ export function ImportSeedModalScreen() {
           disabled={isSubmitting}
         >
           <Text style={[styles.submitButtonText, { color: colors.primaryButtonText }]}>
-            {isSubmitting ? getString('importingWalletInProgress') : getString('submitImportWallet')}
+            {isSubmitting ? getString('importingWallet') : getString('continueAction')}
           </Text>
         </Pressable>
       </View>

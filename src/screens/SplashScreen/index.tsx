@@ -11,7 +11,7 @@ import { useBiometricGate } from './useBiometricGate'
 export function SplashScreen() {
   const router = useRouter()
   const { colorScheme, colors } = useAppColors()
-  const walletName = getString('walletName')
+  const walletName = getString('appName')
   const navigateToMain = useCallback(() => {
     router.replace('/main')
   }, [router])
@@ -38,7 +38,7 @@ export function SplashScreen() {
               onPress={handleEnableBiometric}
             >
               <Text style={[styles.continueButtonText, { color: colors.primaryButtonText }]}>
-                {isProcessing ? getString('processingBiometricRequest') : buttonLabel}
+                {isProcessing ? getString('checking') : buttonLabel}
               </Text>
             </Pressable>
           ) : null}
