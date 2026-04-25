@@ -1,15 +1,23 @@
 import { useRouter } from 'expo-router'
-import { Alert, Pressable, Text, View } from 'react-native'
+import { useMemo } from 'react'
+import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useWalletManager } from '@tetherto/wdk-react-native-core'
 import { getString } from '../../constants/strings'
 import { useAppColors } from '../../hooks/useAppColors'
 import { walletsStyles as styles } from './styles'
 
-const STORED_WALLETS = ['Primary Wallet', 'Savings Wallet']
-
 export function WalletsScreen() {
   const router = useRouter()
   const { colors } = useAppColors()
+  const { wallets, activeWalletId, setActiveWalletId, status } = useWalletManager()
+  const availableWallets = useMemo(
+    () => wallets.filter((wallet) => wallet.exists),
+    [wallets],
+  )
+
+  const isLoading = status === 'LOADING'
+  const hasWalletError = status === 'ERROR'
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.screenBackground }]}>
@@ -17,18 +25,35 @@ export function WalletsScreen() {
         <Text style={[styles.title, { color: colors.primaryText }]}>{getString('walletsTitle')}</Text>
 
         <View style={styles.listSection}>
-          {STORED_WALLETS.length === 0 ? (
+          {isLoading ? (
+            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('walletsLoadingMessage')}</Text>
+          ) : hasWalletError ? (
+            <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('walletsLoadFailedMessage')}</Text>
+          ) : availableWallets.length === 0 ? (
             <Text style={[styles.emptyText, { color: colors.secondaryText }]}>{getString('noWalletsAvailable')}</Text>
           ) : (
-            STORED_WALLETS.map((walletName) => (
-              <Pressable
-                key={walletName}
-                style={[styles.walletRow, { backgroundColor: colors.surfaceBackground, borderColor: colors.borderSubtle }]}
-                onPress={() => Alert.alert(walletName, getString('notImplementedNotice'))}
-              >
-                <Text style={[styles.walletRowText, { color: colors.primaryText }]}>{walletName}</Text>
-              </Pressable>
-            ))
+            availableWallets.map((wallet) => {
+              const isActive = wallet.identifier === activeWalletId
+
+              return (
+                <Pressable
+                  key={wallet.identifier}
+                  style={[styles.walletRow, { backgroundColor: colors.surfaceBackground, borderColor: colors.borderSubtle }]}
+                  onPress={() => {
+                    if (!isActive) {
+                      setActiveWalletId(wallet.identifier)
+                    }
+                  }}
+                >
+                  <Text style={[styles.walletRowText, { color: colors.primaryText }]}>{wallet.identifier}</Text>
+                  {isActive ? (
+                    <Text style={[styles.activeBadge, { color: colors.secondaryText }]}>
+                      {getString('activeWalletBadge')}
+                    </Text>
+                  ) : null}
+                </Pressable>
+              )
+            })
           )}
         </View>
 

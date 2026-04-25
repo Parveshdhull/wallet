@@ -7,4 +7,15 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
   },
+  {
+    rules: {
+      'import/no-unresolved': ['error', { ignore: ['^@tetherto/wdk-react-native-core$'] }],
+    },
+  },
+  {
+    files: ['app/_layout.tsx'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
 ]);

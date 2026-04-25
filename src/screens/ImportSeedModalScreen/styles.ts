@@ -23,9 +23,16 @@ export const importSeedModalStyles = StyleSheet.create({
   },
   scrollContent: {
     gap: 16,
-    paddingBottom: 16,
+    paddingBottom: 20,
+  },
+  footer: {
+    gap: 12,
+    paddingTop: 12,
   },
   fieldContainer: {
+    gap: 8,
+  },
+  seedPhrasePreview: {
     gap: 8,
   },
   label: {
@@ -58,5 +65,13 @@ export const importSeedModalStyles = StyleSheet.create({
   submitButtonText: {
     fontSize: 16,
     fontWeight: '600',
+  },
+  submitButtonDisabled: {
+    opacity: 0.7,
+  },
+  errorText: {
+    fontSize: 13,
+    fontWeight: '500',
+    textAlign: 'center',
   },
 })

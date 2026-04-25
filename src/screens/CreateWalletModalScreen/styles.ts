@@ -46,4 +46,11 @@ export const createWalletModalStyles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  submitButtonDisabled: {
+    opacity: 0.7,
+  },
+  errorText: {
+    fontSize: 13,
+    fontWeight: '500',
+  },
 })

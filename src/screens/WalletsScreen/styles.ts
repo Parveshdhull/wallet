@@ -55,9 +55,16 @@ export const walletsStyles = StyleSheet.create({
     borderRadius: 12,
     paddingVertical: 14,
     paddingHorizontal: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   walletRowText: {
     fontSize: 16,
     fontWeight: '500',
+  },
+  activeBadge: {
+    fontSize: 13,
+    fontWeight: '600',
   },
 })
