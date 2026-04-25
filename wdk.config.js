@@ -9,7 +9,7 @@ module.exports = {
   // Network mappings
   // Map logical network names to WDK wallet packages
   networks: {
-    ethereum: { package: '@tetherto/wdk-wallet-evm-erc-4337' }
+    ethereum: { package: '@tetherto/wdk-wallet-evm' }
   },
 
   // Output paths (optional, defaults shown)
