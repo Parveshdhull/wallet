@@ -57,6 +57,17 @@ export const STRINGS = {
     receiveAddressTitle: 'Receive funds',
     receiveAddressUnavailableMessage: 'Address is unavailable right now.',
     addressCopiedMessage: 'Address copied to clipboard.',
+    sendFundsTitle: 'Send funds',
+    sendAssetLabel: 'Asset',
+    sendRecipientAddressLabel: 'Recipient address',
+    sendRecipientAddressPlaceholder: 'Paste wallet address',
+    sendScanQrAction: 'Scan QR code',
+    sendAmountLabel: 'Amount',
+    sendAmountPlaceholder: '0.0',
+    sendDeferredNote: 'Fee estimation and submit will be available in a later iteration.',
+    sendScanTitle: 'Scan recipient QR',
+    sendScanPlaceholderDescription:
+      'QR camera scanning is not enabled in this iteration. You can enter the address manually.',
   },
 } as const
 
