@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BaseAsset, useAccount, useBalancesForWallet, useWalletManager } from '@tetherto/wdk-react-native-core'
 import type { Transaction } from '@tetherto/wdk-uikit-react-native'
 import { wdkConfigs } from '../../config/wdk'
@@ -9,6 +9,7 @@ import { truncateAddress } from '../../services/wallet'
 const ETHEREUM_NETWORK = 'ethereum'
 const DEFAULT_ACCOUNT_INDEX = 0
 const MAX_FRACTION_DIGITS = 18
+const BALANCE_REFRESH_INTERVAL_MS = 30000
 
 const ETH_ASSET_DEFINITION = {
   id: 'eth',
@@ -89,11 +90,13 @@ export function useWalletHomeData() {
     refetch: refetchBalances,
   } = useBalancesForWallet(DEFAULT_ACCOUNT_INDEX, HOME_ASSETS, {
     enabled: status === 'UNLOCKED',
+    refetchInterval: status === 'UNLOCKED' ? BALANCE_REFRESH_INTERVAL_MS : false,
   })
 
   const [isActivityLoading, setIsActivityLoading] = useState(false)
   const [activityError, setActivityError] = useState<string | null>(null)
   const [transactions, setTransactions] = useState<Transaction[]>([])
+  const lastBalanceRefetchKeyRef = useRef<string>('')
 
   const availableWallets = useMemo(
     () => wallets.filter((wallet) => wallet.exists),
@@ -157,9 +160,16 @@ export function useWalletHomeData() {
 
   useEffect(() => {
     if (status !== 'UNLOCKED' || !account.address) {
+      lastBalanceRefetchKeyRef.current = ''
       return
     }
 
+    const refetchKey = `${activeWalletId ?? 'none'}:${account.address.toLowerCase()}`
+    if (lastBalanceRefetchKeyRef.current === refetchKey) {
+      return
+    }
+
+    lastBalanceRefetchKeyRef.current = refetchKey
     void refetchBalances()
   }, [account.address, activeWalletId, refetchBalances, status])
 
