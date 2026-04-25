@@ -51,6 +51,8 @@ export const STRINGS = {
     missingIndexerApiKeyMessage: 'Set WDK_INDEXER_API_KEY to load transaction history.',
     send: 'Send',
     receive: 'Receive',
+    receiveAddressTitle: 'Receive funds',
+    receiveAddressUnavailableMessage: 'Address is unavailable right now.',
   },
 } as const
 

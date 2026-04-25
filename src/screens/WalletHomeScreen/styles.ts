@@ -102,4 +102,51 @@ export const walletHomeStyles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  receiveOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  receiveBackdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(2, 6, 23, 0.45)',
+  },
+  receiveSheet: {
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderTopWidth: 1,
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 28,
+    gap: 16,
+  },
+  receiveTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  qrCard: {
+    alignSelf: 'center',
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 14,
+  },
+  receiveAddressCard: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    gap: 8,
+  },
+  receiveAddressValue: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: 'monospace',
+  },
+  receiveCloseButton: {
+    minHeight: 50,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
 })

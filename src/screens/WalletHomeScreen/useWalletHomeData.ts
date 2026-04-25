@@ -99,6 +99,7 @@ export function useWalletHomeData() {
   const addressLabel = account.address
     ? truncateAddress(account.address)
     : getString('loadingAddress')
+  const fullAddress = account.address ?? null
 
   const hasBalance = Boolean(balanceResult?.success && balanceResult.balance)
   const formattedEthBalance = hasBalance ? formatWeiToEth(balanceResult?.balance ?? '0') : '0'
@@ -106,6 +107,7 @@ export function useWalletHomeData() {
   return {
     selectedWallet,
     addressLabel,
+    fullAddress,
     hasBalance,
     isBalanceLoading,
     balanceError,
