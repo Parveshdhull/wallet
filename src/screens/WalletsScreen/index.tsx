@@ -1,6 +1,6 @@
 import { useWalletManager } from '@tetherto/wdk-react-native-core'
 import { useRouter } from 'expo-router'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getString } from '../../constants/strings'
@@ -13,13 +13,16 @@ export function WalletsScreen() {
   const { colors } = useAppColors()
   const { wallets, activeWalletId, setActiveWalletId, status, lock, unlock } =
     useWalletManager()
+  const [switchingWalletId, setSwitchingWalletId] = useState<string | null>(null)
   const availableWallets = useMemo(
     () => wallets.filter((wallet) => wallet.exists),
     [wallets],
   )
 
-  const isLoading = status === 'LOADING'
-  const hasWalletError = status === 'ERROR'
+  const hasNoWallets = availableWallets.length === 0
+  const isLoading = status === 'LOADING' && hasNoWallets
+  const hasWalletError = status === 'ERROR' && hasNoWallets
+  const isSwitchingWallet = switchingWalletId !== null
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.screenBackground }]}>
@@ -41,22 +44,33 @@ export function WalletsScreen() {
                 <Pressable
                   key={wallet.identifier}
                   style={[styles.walletRow, { backgroundColor: colors.surfaceBackground, borderColor: colors.borderSubtle }]}
+                  disabled={isSwitchingWallet}
                   onPress={() => {
+                    if (isSwitchingWallet) {
+                      return
+                    }
+
                     const handleWalletSelect = async () => {
-                      const switched = await switchWalletSession({
-                        isActive,
-                        nextWalletId: wallet.identifier,
-                        status,
-                        setActiveWalletId,
-                        lock,
-                        unlock,
-                      })
+                      setSwitchingWalletId(wallet.identifier)
 
-                      if (!switched) {
-                        return
+                      try {
+                        const switched = await switchWalletSession({
+                          isActive,
+                          nextWalletId: wallet.identifier,
+                          status,
+                          setActiveWalletId,
+                          lock,
+                          unlock,
+                        })
+
+                        if (!switched) {
+                          return
+                        }
+
+                        router.push('/wallet-home')
+                      } finally {
+                        setSwitchingWalletId(null)
                       }
-
-                      router.push('/wallet-home')
                     }
 
                     void handleWalletSelect()

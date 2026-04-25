@@ -48,7 +48,7 @@ export const STRINGS = {
     balanceUnavailableMessage: 'Balance is unavailable right now.',
     loadingActivity: 'Loading activity...',
     noTransactionsFoundMessage: 'No transactions found for this wallet yet.',
-    transactionHistoryUnavailableMessage: 'Transaction history is unavailable right now.',
+    transactionHistoryUnavailableMessage: 'Transaction history is unavailable right now. Reopen wallet screen.',
     missingIndexerApiKeyMessage: 'Set WDK_INDEXER_API_KEY to load transaction history.',
     sentTransactionType: 'Sent',
     receivedTransactionType: 'Received',
