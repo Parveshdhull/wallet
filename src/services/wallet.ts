@@ -87,6 +87,7 @@ export async function switchWalletSession({
 const WEI_DECIMALS = 18n
 const WEI_BASE = 10n ** WEI_DECIMALS
 const MAX_ETH_FRACTION_DIGITS = 18
+const DECIMAL_AMOUNT_PATTERN = /^\d+(?:\.\d+)?$/
 
 export function formatWeiToEth(weiValue: string, fractionDigits: number = 6): string {
   const parsedWei = parseWeiValue(weiValue)
@@ -121,6 +122,32 @@ export function toEthNumber(weiValue: string): number {
     return numericValue
   }
   return 0
+}
+
+export function convertDecimalAmountToBaseUnits(
+  amount: string,
+  decimals: number,
+): string | null {
+  const normalizedAmount = amount.trim()
+  if (!DECIMAL_AMOUNT_PATTERN.test(normalizedAmount)) {
+    return null
+  }
+
+  const safeDecimals = normalizeFractionDigits(decimals)
+  const [wholePartRaw, fractionPartRaw = ''] = normalizedAmount.split('.')
+  if (fractionPartRaw.length > safeDecimals) {
+    return null
+  }
+
+  const wholePart = wholePartRaw.replace(/^0+(?=\d)/, '')
+  const paddedFraction = `${fractionPartRaw}${'0'.repeat(safeDecimals)}`.slice(0, safeDecimals)
+  const baseUnitAmount = `${wholePart}${paddedFraction}`.replace(/^0+(?=\d)/, '')
+
+  try {
+    return BigInt(baseUnitAmount || '0').toString()
+  } catch {
+    return null
+  }
 }
 
 export function truncateAddress(address: string, start: number = 6, end: number = 4): string {

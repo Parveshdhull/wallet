@@ -11,7 +11,7 @@ export const wdkConfigs: WdkConfigs = {
         paymasterUrl: 'https://api.candide.dev/public/v3/sepolia',
         paymasterAddress: '0x8b1f6cb5d062aa2ce8d581942bbb960420d875ba',
         entrypointAddress: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
-        transferMaxFee: 5000000,
+        transferMaxFee: 9000000000000000,
         paymasterToken: {
           address: '0xd077A400968890Eacc75cdc901F0356c943e4fDb', // USDT on Sepolia
         },
