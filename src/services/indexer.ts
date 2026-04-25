@@ -2,7 +2,7 @@ import type { Transaction } from '@tetherto/wdk-uikit-react-native'
 
 const INDEXER_BASE_URL = 'https://wdk-api.tether.io'
 const INDEXER_BLOCKCHAIN = 'ethereum'
-const INDEXER_TOKEN = 'usdt'
+const INDEXER_TOKEN = 'eth'
 const REQUEST_TIMEOUT_MS = 10000
 const ETHEREUM_ADDRESS_PATTERN = /^0x[a-fA-F0-9]{40}$/
 
@@ -140,7 +140,7 @@ function mapTransferToTransaction(
   const type: Transaction['type'] = from === normalizedAddress ? 'sent' : 'received'
   const rawAmount = sanitizeAmount(getStringValue(transfer, 'amount', 'value', 'tokenAmount'))
   const displayAmount = type === 'sent' ? `-${rawAmount}` : `+${rawAmount}`
-  const token = getStringValue(transfer, 'tokenSymbol', 'symbol', 'token') || 'USDT'
+  const token = getStringValue(transfer, 'tokenSymbol', 'symbol', 'token') || 'ETH'
   const fiatAmount = getStringValue(transfer, 'fiatAmount', 'amountUsd', 'usdValue') || '0.00'
   const fiatCurrency = getStringValue(transfer, 'fiatCurrency', 'currency') || 'USD'
   const network = getStringValue(transfer, 'network', 'chain') || 'Sepolia'

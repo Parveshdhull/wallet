@@ -1,7 +1,12 @@
 import { validateMnemonic } from '@tetherto/wdk-react-native-core'
 
 export function normalizeWalletName(walletName: string): string {
-  return walletName.trim()
+  return walletName
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-zA-Z0-9._+\-@]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^[._+\-@]+|[._+\-@]+$/g, '')
 }
 
 export function isWalletNameValid(walletName: string): boolean {

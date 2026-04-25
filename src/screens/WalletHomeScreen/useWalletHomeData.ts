@@ -28,6 +28,7 @@ export function useWalletHomeData() {
     data: balanceResult,
     isLoading: isBalanceLoading,
     error: balanceError,
+    refetch: refetchBalance,
   } = useBalance(DEFAULT_ACCOUNT_INDEX, ETH_ASSET, {
     enabled: status === 'UNLOCKED',
   })
@@ -96,10 +97,22 @@ export function useWalletHomeData() {
     }
   }, [account.address, status])
 
+  useEffect(() => {
+    if (status !== 'UNLOCKED' || !account.address) {
+      return
+    }
+
+    void refetchBalance()
+  }, [account.address, activeWalletId, refetchBalance, status])
+
   const fullAddress = status === 'UNLOCKED' ? account.address ?? null : null
   const addressLabel = fullAddress ? truncateAddress(fullAddress) : getString('loadingAddress')
 
-  const hasBalance = Boolean(balanceResult?.success && balanceResult.balance)
+  const hasBalance = Boolean(
+    balanceResult?.success &&
+      balanceResult.balance !== null &&
+      balanceResult.balance !== undefined,
+  )
   const formattedEthBalance = hasBalance ? formatWeiToEth(balanceResult?.balance ?? '0') : '0'
 
   return {

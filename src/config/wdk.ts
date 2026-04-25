@@ -6,7 +6,7 @@ export const wdkConfigs: WdkConfigs = {
       blockchain: 'ethereum',
       config: {
         chainId: 11155111, // Sepolia testnet
-        provider: 'https://rpc.sepolia.org',
+        provider: 'https://ethereum-sepolia-rpc.publicnode.com',
         bundlerUrl: 'https://api.candide.dev/public/v3/sepolia',
         paymasterUrl: 'https://api.candide.dev/public/v3/sepolia',
         paymasterAddress: '0x8b1f6cb5d062aa2ce8d581942bbb960420d875ba',
