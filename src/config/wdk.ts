@@ -13,7 +13,7 @@ export const wdkConfigs: WdkConfigs = {
         entrypointAddress: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
         transferMaxFee: 5000000,
         paymasterToken: {
-          address: '0xaA8E23Fb1079EA71e0a56F48a2aA51851D8433D0', // USDT on Sepolia
+          address: '0xd077A400968890Eacc75cdc901F0356c943e4fDb', // USDT on Sepolia
         },
       },
     },

@@ -197,11 +197,12 @@ function toWalletAssetBalance(
       result.balance !== null &&
       result.balance !== undefined,
   )
+  const formattedBalance = hasBalance ? formatBaseUnits(result?.balance ?? '0', asset.decimals, 6) : '0'
 
   return {
     assetId: asset.id,
     symbol: asset.symbol,
-    formattedBalance: hasBalance ? formatBaseUnits(result?.balance ?? '0', asset.decimals, 6) : '0',
+    formattedBalance,
     hasBalance,
     hasError: Boolean(result && result.success === false),
   }
