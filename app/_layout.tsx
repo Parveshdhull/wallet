@@ -15,6 +15,7 @@ export default function RootLayout() {
             <Stack.Screen name="create-wallet" options={{ presentation: 'modal' }} />
             <Stack.Screen name="import-seed" options={{ presentation: 'modal' }} />
             <Stack.Screen name="wallet-home" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="send" options={{ presentation: 'modal' }} />
           </Stack>
         </ThemeProvider>
       </WdkAppProvider>
