@@ -5,8 +5,8 @@ import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getString } from '../../constants/strings'
 import { useAppColors } from '../../hooks/useAppColors'
-import { splashStyles as styles } from './SplashScreen.styles'
-import { useSplashBiometricGate } from './useSplashBiometricGate'
+import { splashStyles as styles } from './styles'
+import { useBiometricGate } from './useBiometricGate'
 
 export function SplashScreen() {
   const router = useRouter()
@@ -17,7 +17,7 @@ export function SplashScreen() {
   }, [router])
 
   const { showContinueButton, buttonLabel, instructionText, isProcessing, handleEnableBiometric } =
-    useSplashBiometricGate({
+    useBiometricGate({
       onAuthenticated: navigateToMain,
     })
 

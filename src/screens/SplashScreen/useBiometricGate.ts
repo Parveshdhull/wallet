@@ -8,13 +8,13 @@ import {
   STORED_AUTH_STATES,
 } from '../../services/authState'
 
-type UseSplashBiometricGateParams = {
+type UseBiometricGateParams = {
   onAuthenticated: () => void
 }
 
 type BiometricGateMode = 'checking' | 'setup' | 'unlock'
 
-export function useSplashBiometricGate({ onAuthenticated }: UseSplashBiometricGateParams) {
+export function useBiometricGate({ onAuthenticated }: UseBiometricGateParams) {
   const [mode, setMode] = useState<BiometricGateMode>('checking')
   const [isProcessing, setIsProcessing] = useState(false)
 

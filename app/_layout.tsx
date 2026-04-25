@@ -1,4 +1,5 @@
 import { WdkAppProvider } from '@tetherto/wdk-react-native-core'
+import { ThemeProvider } from '@tetherto/wdk-uikit-react-native'
 import { Stack } from 'expo-router'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { wdkConfigs } from '../src/config/wdk'
@@ -9,7 +10,12 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <WdkAppProvider bundle={{ bundle }} wdkConfigs={wdkConfigs}>
-        <Stack screenOptions={{ headerShown: false }} />
+        <ThemeProvider>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="create-wallet" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="import-seed" options={{ presentation: 'modal' }} />
+          </Stack>
+        </ThemeProvider>
       </WdkAppProvider>
     </SafeAreaProvider>
   )

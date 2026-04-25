@@ -39,6 +39,7 @@ Build a secure, production-grade React Native wallet with TypeScript using Tethe
 - Use descriptive names; code should explain intent.
 - Favor pure, composable logic and small focused modules.
 - Keep folder structure clear under `src` (for example: `components`, `screens`, `constants`, `services`).
+- For `src/screens/<ScreenName>/`, default to `index.tsx` for the screen component and `styles.ts` for styles; add extra files only for focused logic/helpers (for example: `useBiometricGate.ts`).
 - Keep comments rare and only for non-obvious reasoning.
 - Centralize user-facing text in `src/constants/strings.ts` and access values via typed helpers (for example: `getString('walletName')`) instead of hardcoded literals.
 - Centralize theme tokens in `src/constants/colors.ts` using semantic names (for example: `screenBackground`, `primaryText`).
@@ -51,6 +52,12 @@ Build a secure, production-grade React Native wallet with TypeScript using Tethe
 - Keep critical paths low-friction (unlock, send, receive, switch wallet).
 - Provide clear loading, empty, success, and error states with actionable messaging.
 - Enforce accessibility basics: readable text sizes, sufficient contrast, and comfortable touch targets.
+
+## UIKit Baseline
+- Prefer `@tetherto/wdk-uikit-react-native` components for user-facing wallet UI where suitable.
+- Reuse UIKit patterns before introducing custom UI primitives.
+- If a required pattern is missing from UIKit, use a minimal React Native fallback aligned to project strings, colors, and spacing conventions.
+- Keep UIKit usage consistent across related screens to reduce UI drift and maintenance cost.
 
 ## Workflow and Working Method
 - Use iterative development and focus on one task at a time
