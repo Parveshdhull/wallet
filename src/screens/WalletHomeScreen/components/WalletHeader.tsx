@@ -13,7 +13,7 @@ export function WalletHeader({ walletName, colors, onClose }: WalletHeaderProps)
   return (
     <View style={styles.header}>
       <Text style={[styles.walletName, { color: colors.primaryText }]}>{walletName}</Text>
-      <Pressable onPress={onClose}>
+      <Pressable onPress={onClose} hitSlop={10}>
         <Text style={[styles.closeText, { color: colors.secondaryText }]}>
           {getString('closeAction')}
         </Text>

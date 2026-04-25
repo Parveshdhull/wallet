@@ -12,9 +12,8 @@ export const walletsStyles = StyleSheet.create({
     gap: 16,
   },
   title: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: '700',
-    textAlign: 'center',
   },
   actions: {
     gap: 12,

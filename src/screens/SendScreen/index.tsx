@@ -14,7 +14,6 @@ export function SendScreen() {
     sendAsset,
     recipientAddress,
     amount,
-    hasWalletContext,
     feeMessage,
     feeMessageTone,
     submitInfoMessage,
@@ -48,7 +47,7 @@ export function SendScreen() {
       <View style={styles.content}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.primaryText }]}>{getString('sendFundsTitle')}</Text>
-          <Pressable onPress={() => router.back()}>
+          <Pressable onPress={() => router.back()} hitSlop={10}>
             <Text style={[styles.closeText, { color: colors.secondaryText }]}>
               {getString('closeAction')}
             </Text>
@@ -167,12 +166,6 @@ export function SendScreen() {
             </Text>
             <Text style={[styles.feeValue, { color: feeMessageColor }]}>{feeMessage}</Text>
           </View>
-
-          {!hasWalletContext ? (
-            <Text style={[styles.infoText, { color: colors.destructiveText }]}>
-              {getString('walletUnavailableMessage')}
-            </Text>
-          ) : null}
 
           <Text style={[styles.infoText, { color: submitInfoColor }]}>{submitInfoMessage}</Text>
           <Text style={[styles.infoText, { color: colors.secondaryText }]}>

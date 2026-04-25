@@ -17,6 +17,7 @@ export function SendScanScreen() {
   const [cameraPermission, requestCameraPermission] = useCameraPermissions()
   const [isScanLocked, setIsScanLocked] = useState(false)
   const [invalidScanMessage, setInvalidScanMessage] = useState<string | null>(null)
+  const scanLockRef = useRef(false)
   const invalidScanTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -38,6 +39,7 @@ export function SendScanScreen() {
   const resetScanLockAfterInvalidPayload = () => {
     clearInvalidScanTimer()
     invalidScanTimerRef.current = setTimeout(() => {
+      scanLockRef.current = false
       setIsScanLocked(false)
       invalidScanTimerRef.current = null
     }, INVALID_SCAN_RESET_DELAY_MS)
@@ -45,14 +47,17 @@ export function SendScanScreen() {
 
   const handleInvalidPayload = () => {
     setInvalidScanMessage(getString('sendScanInvalidPayloadMessage'))
+    scanLockRef.current = true
     setIsScanLocked(true)
     resetScanLockAfterInvalidPayload()
   }
 
   const handleBarcodeScanned = ({ data }: BarcodeScanningResult) => {
-    if (isScanLocked) {
+    if (scanLockRef.current || isScanLocked) {
       return
     }
+    scanLockRef.current = true
+    setIsScanLocked(true)
 
     const parsedAddress = parseRecipientAddressFromQrPayload(data)
     if (!parsedAddress) {
@@ -62,7 +67,6 @@ export function SendScanScreen() {
 
     clearInvalidScanTimer()
     setInvalidScanMessage(null)
-    setIsScanLocked(true)
     setPendingScannedRecipientAddress(parsedAddress)
     router.back()
   }
@@ -77,7 +81,7 @@ export function SendScanScreen() {
       <View style={styles.content}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.primaryText }]}>{getString('sendScanTitle')}</Text>
-          <Pressable onPress={() => router.back()}>
+          <Pressable onPress={() => router.back()} hitSlop={10}>
             <Text style={[styles.closeText, { color: colors.secondaryText }]}>
               {getString('closeAction')}
             </Text>

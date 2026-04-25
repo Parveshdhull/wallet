@@ -164,6 +164,11 @@ export function useWalletHomeData() {
     }
 
     const refetchKey = `${activeWalletId ?? 'none'}:${account.address.toLowerCase()}`
+    if (!lastBalanceRefetchKeyRef.current) {
+      lastBalanceRefetchKeyRef.current = refetchKey
+      return
+    }
+
     if (lastBalanceRefetchKeyRef.current === refetchKey) {
       return
     }

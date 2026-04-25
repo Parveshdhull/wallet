@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard'
-import { Modal, Pressable, Text, ToastAndroid, View } from 'react-native'
+import { Alert, Modal, Platform, Pressable, Text, ToastAndroid, View } from 'react-native'
 import { QRCode } from '@tetherto/wdk-uikit-react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import type { AppColors } from '../../../constants/colors'
@@ -27,7 +27,11 @@ export function ReceiveAddressModal({
     }
 
     await Clipboard.setStringAsync(address)
-    ToastAndroid.show(getString('addressCopiedMessage'), ToastAndroid.SHORT)
+    if (Platform.OS === 'android') {
+      ToastAndroid.show(getString('addressCopiedMessage'), ToastAndroid.SHORT)
+      return
+    }
+    Alert.alert(getString('addressCopiedMessage'))
   }
 
   return (
@@ -99,7 +103,7 @@ export function ReceiveAddressModal({
                 { color: hasAddress ? colors.primaryText : colors.secondaryText },
               ]}
             >
-              {address ?? getString('loadingAddress')}
+              {hasAddress ? address : getString('receiveAddressUnavailableMessage')}
             </Text>
           </Pressable>
 
