@@ -68,11 +68,13 @@ export const walletHomeStyles = StyleSheet.create({
     paddingBottom: 3,
   },
   supportNote: {
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 13,
-    lineHeight: 18,
+    alignSelf: 'center',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'center',
   },
   sectionTitle: {
     fontSize: 17,

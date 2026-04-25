@@ -40,7 +40,7 @@ export const STRINGS = {
     address: 'Address',
     ethBalance: 'ETH balance',
     transactionHistory: 'Transaction history',
-    sepoliaSupportNote: 'Sepolia testnet only. Use test funds and verify all details before sending.',
+    sepoliaSupportNote: 'Supports Sepolia testnet only',
     walletUnavailableMessage: 'This wallet is unavailable. Return and select another wallet.',
     loadingAddress: 'Loading address...',
     loadingBalance: 'Loading balance...',

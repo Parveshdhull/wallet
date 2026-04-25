@@ -1,6 +1,6 @@
-import { ScrollView, Text, View } from 'react-native'
-import { TransactionList } from '@tetherto/wdk-uikit-react-native'
 import type { Transaction } from '@tetherto/wdk-uikit-react-native'
+import { TransactionList } from '@tetherto/wdk-uikit-react-native'
+import { ScrollView, Text, View } from 'react-native'
 import type { AppColors } from '../../../constants/colors'
 import { getString } from '../../../constants/strings'
 import { walletHomeStyles as styles } from '../styles'
@@ -141,15 +141,6 @@ export function WalletDetailsContent({
 }: WalletDetailsContentProps) {
   return (
     <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-      <WalletSummaryCard
-        addressLabel={addressLabel}
-        hasBalance={hasBalance}
-        isBalanceLoading={isBalanceLoading}
-        balanceError={balanceError}
-        formattedEthBalance={formattedEthBalance}
-        colors={colors}
-      />
-
       <Text
         style={[
           styles.supportNote,
@@ -158,7 +149,14 @@ export function WalletDetailsContent({
       >
         {getString('sepoliaSupportNote')}
       </Text>
-
+      <WalletSummaryCard
+        addressLabel={addressLabel}
+        hasBalance={hasBalance}
+        isBalanceLoading={isBalanceLoading}
+        balanceError={balanceError}
+        formattedEthBalance={formattedEthBalance}
+        colors={colors}
+      />
       <ActivityCard
         isActivityLoading={isActivityLoading}
         activityError={activityError}
