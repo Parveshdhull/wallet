@@ -53,6 +53,7 @@ export const STRINGS = {
     receive: 'Receive',
     receiveAddressTitle: 'Receive funds',
     receiveAddressUnavailableMessage: 'Address is unavailable right now.',
+    addressCopiedMessage: 'Address copied to clipboard.',
   },
 } as const
 
