@@ -37,7 +37,6 @@ const USDT_ASSET_DEFINITION = {
 
 const ETH_ASSET = new BaseAsset(ETH_ASSET_DEFINITION)
 const USDT_ASSET = new BaseAsset(USDT_ASSET_DEFINITION)
-
 const HOME_ASSETS = [ETH_ASSET, USDT_ASSET]
 
 type HomeAssetDefinition = {

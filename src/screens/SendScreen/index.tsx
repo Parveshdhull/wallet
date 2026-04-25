@@ -12,8 +12,20 @@ import { sendScreenStyles as styles } from './styles'
 type SendAsset = 'ETH' | 'USDT'
 type FeeEstimateStatus = 'idle' | 'loading' | 'ready' | 'error'
 type SendSubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
+type SendValidationError =
+  | 'wallet_unavailable'
+  | 'recipient_invalid'
+  | 'amount_format_invalid'
+  | 'amount_not_positive'
+  | 'amount_precision_invalid'
 
 const SEND_ASSETS: SendAsset[] = ['ETH', 'USDT']
+const ASSET_DECIMALS: Record<SendAsset, number> = {
+  ETH: 18,
+  USDT: 6,
+}
+const ETHEREUM_ADDRESS_PATTERN = /^0x[a-fA-F0-9]{40}$/
+const DECIMAL_AMOUNT_PATTERN = /^\d+(?:\.\d+)?$/
 
 export function SendScreen() {
   const router = useRouter()
@@ -36,11 +48,22 @@ export function SendScreen() {
   }, [activeWalletId, wallets])
 
   const normalizedRecipient = recipientAddress.trim()
-  const parsedAmount = Number(amount)
-  const hasPositiveAmount = Number.isFinite(parsedAmount) && parsedAmount > 0
-  const hasValidRecipientFormat =
-    normalizedRecipient.startsWith('0x') && normalizedRecipient.length === 42
-  const canEstimateFee = hasWalletContext && hasValidRecipientFormat && hasPositiveAmount
+  const normalizedAmount = amount.trim()
+  const assetDecimals = ASSET_DECIMALS[sendAsset]
+
+  const hasCompleteDraft = normalizedRecipient.length > 0 && normalizedAmount.length > 0
+  const validationError: SendValidationError | null = useMemo(
+    () =>
+      getSendValidationError({
+        hasWalletContext,
+        recipient: normalizedRecipient,
+        amount: normalizedAmount,
+        assetDecimals,
+      }),
+    [assetDecimals, hasWalletContext, normalizedAmount, normalizedRecipient],
+  )
+
+  const canEstimateFee = hasCompleteDraft && validationError === null
   const canContinue =
     canEstimateFee && feeEstimateStatus === 'ready' && submitStatus !== 'submitting'
 
@@ -104,7 +127,8 @@ export function SendScreen() {
 
     setFeeEstimateStatus('loading')
     feeEstimateTimerRef.current = setTimeout(() => {
-      if (parsedAmount > 1000000) {
+      const parsedAmountForSimulation = Number(normalizedAmount)
+      if (Number.isFinite(parsedAmountForSimulation) && parsedAmountForSimulation > 1000000) {
         setFeeEstimateValue(null)
         setFeeEstimateStatus('error')
         feeEstimateTimerRef.current = null
@@ -122,7 +146,7 @@ export function SendScreen() {
         feeEstimateTimerRef.current = null
       }
     }
-  }, [canEstimateFee, parsedAmount, recipientAddress, sendAsset])
+  }, [canEstimateFee, normalizedAmount, recipientAddress, sendAsset])
 
   useEffect(() => () => clearTimers(), [])
 
@@ -155,19 +179,15 @@ export function SendScreen() {
         ? colors.primaryText
         : colors.secondaryText
 
-  const submitInfoMessage =
-    submitStatus === 'submitting'
-      ? getString('sendSubmittingAction')
-      : submitStatus === 'success'
-        ? getString('sendSubmitSuccessMessage')
-        : submitStatus === 'error'
-          ? getString('sendSubmitErrorMessage')
-          : canContinue
-            ? getString('sendReadyToSubmitMessage')
-            : getString('sendSubmitDisabledMessage')
+  const submitInfoMessage = getSubmitInfoMessage({
+    submitStatus,
+    validationError,
+    sendAsset,
+    canContinue,
+  })
 
   const submitInfoColor =
-    submitStatus === 'error'
+    submitStatus === 'error' || validationError !== null
       ? colors.destructiveText
       : submitStatus === 'success'
         ? colors.primaryText
@@ -331,4 +351,96 @@ export function SendScreen() {
       </View>
     </SafeAreaView>
   )
+}
+
+type SendValidationParams = {
+  hasWalletContext: boolean
+  recipient: string
+  amount: string
+  assetDecimals: number
+}
+
+function getSendValidationError({
+  hasWalletContext,
+  recipient,
+  amount,
+  assetDecimals,
+}: SendValidationParams): SendValidationError | null {
+  if (!hasWalletContext) {
+    return 'wallet_unavailable'
+  }
+  if (recipient.length === 0 || amount.length === 0) {
+    return null
+  }
+  if (!ETHEREUM_ADDRESS_PATTERN.test(recipient)) {
+    return 'recipient_invalid'
+  }
+  if (!DECIMAL_AMOUNT_PATTERN.test(amount)) {
+    return 'amount_format_invalid'
+  }
+  const numericAmount = Number(amount)
+  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+    return 'amount_not_positive'
+  }
+  const decimalPart = amount.split('.')[1] ?? ''
+  if (decimalPart.length > assetDecimals) {
+    return 'amount_precision_invalid'
+  }
+  return null
+}
+
+type SubmitInfoParams = {
+  submitStatus: SendSubmitStatus
+  validationError: SendValidationError | null
+  sendAsset: SendAsset
+  canContinue: boolean
+}
+
+function getSubmitInfoMessage({
+  submitStatus,
+  validationError,
+  sendAsset,
+  canContinue,
+}: SubmitInfoParams): string {
+  if (submitStatus === 'submitting') {
+    return getString('sendSubmittingAction')
+  }
+  if (submitStatus === 'success') {
+    return getString('sendSubmitSuccessMessage')
+  }
+  if (submitStatus === 'error') {
+    return getString('sendSubmitErrorMessage')
+  }
+
+  const validationMessage = getValidationMessage(validationError, sendAsset)
+  if (validationMessage) {
+    return validationMessage
+  }
+
+  if (canContinue) {
+    return getString('sendReadyToSubmitMessage')
+  }
+  return getString('sendSubmitDisabledMessage')
+}
+
+function getValidationMessage(
+  validationError: SendValidationError | null,
+  sendAsset: SendAsset,
+): string | null {
+  switch (validationError) {
+    case 'wallet_unavailable':
+      return getString('walletUnavailableMessage')
+    case 'recipient_invalid':
+      return getString('sendInvalidRecipientAddressMessage')
+    case 'amount_format_invalid':
+      return getString('sendInvalidAmountFormatMessage')
+    case 'amount_not_positive':
+      return getString('sendAmountMustBeGreaterThanZeroMessage')
+    case 'amount_precision_invalid':
+      return sendAsset === 'ETH'
+        ? getString('sendAmountPrecisionExceededEthMessage')
+        : getString('sendAmountPrecisionExceededUsdtMessage')
+    default:
+      return null
+  }
 }
