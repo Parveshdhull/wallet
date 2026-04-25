@@ -51,10 +51,42 @@ export const walletHomeStyles = StyleSheet.create({
     fontWeight: '600',
     fontFamily: 'monospace',
   },
-  balanceRow: {
+  balanceSplitRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: 8,
+    alignItems: 'stretch',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  balanceSplitCell: {
+    flex: 1,
+    minWidth: 0,
+  },
+  balanceTile: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 4,
+  },
+  balanceTileSymbol: {
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  balanceTileValue: {
+    fontSize: 28,
+    lineHeight: 32,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+    minWidth: 0,
+  },
+  balanceTileFallback: {
+    fontSize: 24,
+    lineHeight: 28,
+    fontWeight: '600',
+  },
+  balanceTileTextRight: {
+    textAlign: 'right',
   },
   balanceValue: {
     fontSize: 32,

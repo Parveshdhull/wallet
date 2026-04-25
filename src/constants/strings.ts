@@ -38,6 +38,7 @@ export const STRINGS = {
     securityCheckFailedMessage: 'We could not complete biometric verification. Please try again.',
     walletHome: 'Wallet home',
     address: 'Address',
+    balances: 'Balances (ETH and USDT)',
     ethBalance: 'ETH balance',
     transactionHistory: 'USDT Transaction history',
     sepoliaSupportNote: 'Supports Sepolia testnet only',

@@ -3,24 +3,28 @@ import { ScrollView, Text, View } from 'react-native'
 import type { AppColors } from '../../../constants/colors'
 import { getString } from '../../../constants/strings'
 import { walletHomeStyles as styles } from '../styles'
+import type { WalletAssetBalance } from '../useWalletHomeData'
 
 type WalletSummaryCardProps = {
   addressLabel: string
-  hasBalance: boolean
   isBalanceLoading: boolean
   balanceError: unknown
-  formattedEthBalance: string
+  balances: WalletAssetBalance[]
   colors: AppColors
 }
 
 function WalletSummaryCard({
   addressLabel,
-  hasBalance,
   isBalanceLoading,
   balanceError,
-  formattedEthBalance,
+  balances,
   colors,
 }: WalletSummaryCardProps) {
+  const hasAnyBalance = balances.some((item) => item.hasBalance)
+  const hasAnyAssetError = balances.some((item) => item.hasError)
+  const shouldShowLoading = isBalanceLoading && !hasAnyBalance
+  const shouldShowError = (Boolean(balanceError) || hasAnyAssetError) && !hasAnyBalance
+
   return (
     <View
       style={[
@@ -43,22 +47,65 @@ function WalletSummaryCard({
       </View>
 
       <Text style={[styles.cardLabel, { color: colors.secondaryText }]}>
-        {getString('ethBalance')}
+        {getString('balances')}
       </Text>
-      {isBalanceLoading || (!hasBalance && !balanceError) ? (
+      {shouldShowLoading ? (
         <Text style={[styles.helperText, { color: colors.secondaryText }]}>
           {getString('loadingBalance')}
         </Text>
-      ) : balanceError ? (
+      ) : shouldShowError ? (
         <Text style={[styles.helperText, { color: colors.destructiveText }]}>
           {getString('balanceUnavailableMessage')}
         </Text>
       ) : (
-        <View style={styles.balanceRow}>
-          <Text style={[styles.balanceValue, { color: colors.primaryText }]}>
-            {formattedEthBalance}
-          </Text>
-          <Text style={[styles.balanceSymbol, { color: colors.secondaryText }]}>ETH</Text>
+        <View style={styles.balanceSplitRow}>
+          {balances.map((balanceItem, index) => {
+            const isRightCell = index === balances.length - 1
+            return (
+              <View key={balanceItem.assetId} style={styles.balanceSplitCell}>
+                <View
+                  style={[
+                    styles.balanceTile,
+                    { backgroundColor: colors.infoBackground, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.balanceTileSymbol,
+                      { color: colors.secondaryText },
+                      isRightCell && styles.balanceTileTextRight,
+                    ]}
+                  >
+                    {balanceItem.symbol}
+                  </Text>
+                  {balanceItem.hasBalance ? (
+                    <Text
+                      style={[
+                        styles.balanceTileValue,
+                        { color: colors.primaryText },
+                        isRightCell && styles.balanceTileTextRight,
+                      ]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                    >
+                      {balanceItem.formattedBalance}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        styles.balanceTileFallback,
+                        { color: colors.secondaryText },
+                        isRightCell && styles.balanceTileTextRight,
+                      ]}
+                    >
+                      --
+                    </Text>
+                  )}
+                </View>
+              </View>
+            )
+          })}
         </View>
       )}
     </View>
@@ -163,10 +210,9 @@ export function MissingWalletCard({ colors }: { colors: AppColors }) {
 
 type WalletDetailsContentProps = {
   addressLabel: string
-  hasBalance: boolean
   isBalanceLoading: boolean
   balanceError: unknown
-  formattedEthBalance: string
+  balances: WalletAssetBalance[]
   isActivityLoading: boolean
   activityError: string | null
   transactions: Transaction[]
@@ -175,10 +221,9 @@ type WalletDetailsContentProps = {
 
 export function WalletDetailsContent({
   addressLabel,
-  hasBalance,
   isBalanceLoading,
   balanceError,
-  formattedEthBalance,
+  balances,
   isActivityLoading,
   activityError,
   transactions,
@@ -196,10 +241,9 @@ export function WalletDetailsContent({
       </Text>
       <WalletSummaryCard
         addressLabel={addressLabel}
-        hasBalance={hasBalance}
         isBalanceLoading={isBalanceLoading}
         balanceError={balanceError}
-        formattedEthBalance={formattedEthBalance}
+        balances={balances}
         colors={colors}
       />
       <ActivityCard

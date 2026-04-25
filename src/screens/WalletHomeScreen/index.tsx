@@ -18,10 +18,9 @@ export function WalletHomeScreen() {
     selectedWallet,
     addressLabel,
     fullAddress,
-    hasBalance,
     isBalanceLoading,
     balanceError,
-    formattedEthBalance,
+    balances,
     isActivityLoading,
     activityError,
     transactions,
@@ -42,10 +41,9 @@ export function WalletHomeScreen() {
         ) : (
           <WalletDetailsContent
             addressLabel={addressLabel}
-            hasBalance={hasBalance}
             isBalanceLoading={isBalanceLoading}
             balanceError={balanceError}
-            formattedEthBalance={formattedEthBalance}
+            balances={balances}
             isActivityLoading={isActivityLoading}
             activityError={activityError}
             transactions={transactions}
