@@ -84,6 +84,64 @@ export const walletHomeStyles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
+  activityList: {
+    gap: 10,
+    marginTop: 4,
+  },
+  activityRow: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 8,
+  },
+  activityRowTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  activityRowTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flexShrink: 1,
+  },
+  activityToken: {
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  activityTypeBadge: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  activityTypeText: {
+    fontSize: 11,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+  },
+  activityAmount: {
+    fontSize: 16,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  activityRowMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  activityMetaText: {
+    fontSize: 13,
+    flex: 1,
+  },
+  activityMetaValue: {
+    fontSize: 13,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
   footer: {
     flexDirection: 'row',
     gap: 12,

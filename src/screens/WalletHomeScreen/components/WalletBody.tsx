@@ -1,5 +1,4 @@
 import type { Transaction } from '@tetherto/wdk-uikit-react-native'
-import { TransactionList } from '@tetherto/wdk-uikit-react-native'
 import { ScrollView, Text, View } from 'react-native'
 import type { AppColors } from '../../../constants/colors'
 import { getString } from '../../../constants/strings'
@@ -74,6 +73,12 @@ type ActivityCardProps = {
 }
 
 function ActivityCard({ isActivityLoading, activityError, transactions, colors }: ActivityCardProps) {
+  const getAmountColor = (type: Transaction['type']) =>
+    type === 'sent' ? colors.destructiveText : colors.primaryText
+
+  const getTransactionTypeLabel = (type: Transaction['type']) =>
+    type === 'sent' ? getString('sentTransactionType') : getString('receivedTransactionType')
+
   return (
     <View
       style={[
@@ -95,7 +100,47 @@ function ActivityCard({ isActivityLoading, activityError, transactions, colors }
           {getString('noTransactionsFoundMessage')}
         </Text>
       ) : (
-        <TransactionList transactions={transactions} />
+        <View style={styles.activityList}>
+          {transactions.map((transaction) => (
+            <View
+              key={transaction.id}
+              style={[
+                styles.activityRow,
+                { backgroundColor: colors.infoBackground, borderColor: colors.borderSubtle },
+              ]}
+            >
+              <View style={styles.activityRowTop}>
+                <View style={styles.activityRowTitle}>
+                  <Text style={[styles.activityToken, { color: colors.primaryText }]}>
+                    {transaction.token}
+                  </Text>
+                  <View
+                    style={[
+                      styles.activityTypeBadge,
+                      { backgroundColor: colors.surfaceBackground, borderColor: colors.borderSubtle },
+                    ]}
+                  >
+                    <Text style={[styles.activityTypeText, { color: colors.secondaryText }]}>
+                      {getTransactionTypeLabel(transaction.type)}
+                    </Text>
+                  </View>
+                </View>
+                <Text style={[styles.activityAmount, { color: getAmountColor(transaction.type) }]}>
+                  {transaction.amount}
+                </Text>
+              </View>
+
+              <View style={styles.activityRowMeta}>
+                <Text style={[styles.activityMetaText, { color: colors.secondaryText }]}>
+                  {transaction.network}
+                </Text>
+                <Text style={[styles.activityMetaValue, { color: colors.primaryText }]}>
+                  {transaction.fiatCurrency} {transaction.fiatAmount}
+                </Text>
+              </View>
+            </View>
+          ))}
+        </View>
       )}
     </View>
   )
