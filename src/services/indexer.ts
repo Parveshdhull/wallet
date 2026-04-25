@@ -1,8 +1,10 @@
 import type { Transaction } from '@tetherto/wdk-uikit-react-native'
 
 const INDEXER_BASE_URL = 'https://wdk-api.tether.io'
-const INDEXER_BLOCKCHAIN = 'ethereum'
-const INDEXER_TOKEN = 'eth'
+const INDEXER_BLOCKCHAIN = 'sepolia'
+const INDEXER_TOKEN = 'usdt'
+// Temporary: testing key stored here due to time limits. Move to secure env/config later.
+const INDEXER_API_KEY = 'df7f7934b37ad59a4b976063fb165cc4c15d252da353352d399e33c1bc6a06b5'
 const REQUEST_TIMEOUT_MS = 10000
 const ETHEREUM_ADDRESS_PATTERN = /^0x[a-fA-F0-9]{40}$/
 
@@ -65,11 +67,7 @@ export async function fetchWalletActivity(address: string): Promise<FetchWalletA
 }
 
 function getIndexerApiKey(): string {
-  const apiKey = process.env.WDK_INDEXER_API_KEY
-  if (typeof apiKey !== 'string') {
-    return ''
-  }
-  return apiKey.trim()
+  return INDEXER_API_KEY.trim()
 }
 
 function normalizeEthereumAddress(address: string): string | null {
