@@ -1,10 +1,12 @@
+import { useFocusEffect } from '@react-navigation/native'
 import { useRouter } from 'expo-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native'
 import { useWalletManager } from '@tetherto/wdk-react-native-core'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { getString } from '../../constants/strings'
 import { useAppColors } from '../../hooks/useAppColors'
+import { consumePendingScannedRecipientAddress } from '../../services/sendScanBridge'
 import { sendScreenStyles as styles } from './styles'
 
 type SendAsset = 'ETH' | 'USDT'
@@ -124,6 +126,19 @@ export function SendScreen() {
 
   useEffect(() => () => clearTimers(), [])
 
+  useFocusEffect(
+    useCallback(() => {
+      const scannedRecipient = consumePendingScannedRecipientAddress()
+      if (!scannedRecipient) {
+        return
+      }
+      setRecipientAddress(scannedRecipient)
+      setSubmitStatus('idle')
+      setFeeEstimateStatus('idle')
+      setFeeEstimateValue(null)
+    }, []),
+  )
+
   const feeMessage =
     feeEstimateStatus === 'loading'
       ? getString('sendFeeEstimateLoadingMessage')
@@ -232,6 +247,7 @@ export function SendScreen() {
               ]}
             />
             <Pressable
+              onPress={() => router.push('/send-scan')}
               style={[
                 styles.secondaryButton,
                 {

@@ -76,7 +76,20 @@ export const STRINGS = {
     sendSubmitErrorMessage: 'We could not prepare this send request. Please retry.',
     sendScanTitle: 'Scan recipient QR',
     sendScanPlaceholderDescription:
-      'QR camera scanning is not enabled in this iteration. You can enter the address manually.',
+      'Scan a wallet QR code to autofill the recipient address. Review the address before continuing.',
+    sendScanPermissionTitle: 'Camera permission required',
+    sendScanPermissionPromptMessage:
+      'Allow camera access to scan recipient QR codes. You can still enter an address manually.',
+    sendScanPermissionDeniedMessage:
+      'Camera access is denied. Enable it in device settings or enter the address manually.',
+    sendScanPermissionRequestAction: 'Allow camera access',
+    sendScanPermissionRetryAction: 'Retry permission request',
+    sendScanHintTitle: 'Align QR code in frame',
+    sendScanHintDescription:
+      'Only Ethereum recipient address QR payloads are supported.',
+    sendScanWaitingMessage: 'Waiting for a QR code...',
+    sendScanInvalidPayloadMessage:
+      'Unsupported QR content. Scan a valid Ethereum recipient address.',
   },
 } as const
 

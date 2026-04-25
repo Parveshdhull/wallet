@@ -49,6 +49,12 @@
             "minSdkVersion": 29
           }
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Luma Wallet to access your camera to scan recipient QR codes."
+        }
       ]
     ],
     "experiments": {
