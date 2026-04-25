@@ -54,7 +54,7 @@ export async function fetchWalletActivity(address: string): Promise<FetchWalletA
 
     const responseData: unknown = await response.json()
     const transfers = getTransfers(responseData)
-    const transactions = transfers
+    const transactions = sortTransfersByRecency(transfers)
       .map((transfer, index) => mapTransferToTransaction(transfer, normalizedAddress, index))
       .filter((transaction): transaction is Transaction => transaction !== null)
 
@@ -111,6 +111,68 @@ function getTransfers(payload: unknown): Record<string, unknown>[] {
   }
 
   return []
+}
+
+function sortTransfersByRecency(transfers: Record<string, unknown>[]): Record<string, unknown>[] {
+  return [...transfers].sort((leftTransfer, rightTransfer) => {
+    const leftSortValue = getTransferSortValue(leftTransfer)
+    const rightSortValue = getTransferSortValue(rightTransfer)
+    return rightSortValue - leftSortValue
+  })
+}
+
+function getTransferSortValue(transfer: Record<string, unknown>): number {
+  const timestampValue = getNumericValue(
+    transfer,
+    'timestamp',
+    'timeStamp',
+    'blockTimestamp',
+    'createdAt',
+    'date',
+  )
+  if (timestampValue !== null) {
+    return timestampValue > 1_000_000_000_000 ? timestampValue : timestampValue * 1000
+  }
+
+  const blockNumber = getNumericValue(transfer, 'blockNumber', 'block')
+  if (blockNumber !== null) {
+    return blockNumber
+  }
+
+  const transactionIndex = getNumericValue(transfer, 'transactionIndex', 'logIndex')
+  if (transactionIndex !== null) {
+    return transactionIndex
+  }
+
+  return 0
+}
+
+function getNumericValue(record: Record<string, unknown>, ...keys: string[]): number | null {
+  for (const key of keys) {
+    const value = record[key]
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      return value
+    }
+
+    if (typeof value === 'string') {
+      const normalizedValue = value.trim()
+      if (!normalizedValue) {
+        continue
+      }
+
+      const parsedAsNumber = Number(normalizedValue)
+      if (Number.isFinite(parsedAsNumber)) {
+        return parsedAsNumber
+      }
+
+      const parsedAsDate = Date.parse(normalizedValue)
+      if (!Number.isNaN(parsedAsDate)) {
+        return parsedAsDate
+      }
+    }
+  }
+
+  return null
 }
 
 function mapTransferToTransaction(
