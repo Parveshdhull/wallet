@@ -3,8 +3,8 @@ import { ThemeProvider } from '@tetherto/wdk-uikit-react-native'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import { useAppColors } from '../src/hooks/useAppColors'
 import { wdkConfigs } from '../src/config/wdk'
+import { useAppColors } from '../src/hooks/useAppColors'
 
 const bundle = require('../.wdk-bundle/wdk-worklet.bundle.js') as string
 
